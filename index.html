@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#f5efe5">
+
 <title>For Shivangi Ji ❤️</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -612,8 +613,8 @@ button {
 
 <button id="musicBtn" onclick="toggleMusic()">♫</button>
 
-<!-- Optional: add music/birthday.mp3 if you want background music -->
-<audio id="music" src="music/birthday.mp3" loop></audio>
+<!-- Optional music file: music/birthday.mp3 -->
+<audio id="music" src="./music/birthday.mp3" loop></audio>
 
 <audio id="popSound" preload="auto">
   <source src="https://actions.google.com/sounds/v1/cartoon/pop.ogg" type="audio/ogg">
@@ -624,13 +625,9 @@ button {
 <section class="screen active" id="s1">
   <div class="heart">♥</div>
   <p class="heading">Something<br><em>Special</em><br>For You</p>
-  <p class="subtitle">A surprise awaits Shivi  ♡</p>
-
+  <p class="subtitle">A surprise awaits Shivi ♡</p>
   <div class="gift" onclick="next(2)">🎁</div>
-
-  <button class="primary" onclick="next(2)">
-    Let's Begin →
-  </button>
+  <button class="primary" onclick="next(2)">Let's Begin →</button>
 </section>
 
 <!-- SCREEN 2: PASSWORD -->
@@ -687,9 +684,7 @@ button {
   <button class="back" onclick="next(2)">← Back</button>
 
   <div class="heart">♥</div>
-
   <h1 class="heading">It's Your<br><em>Surprise!</em></h1>
-
   <p class="subtitle">Blow the candles, Shivangi Ji ♡</p>
 
   <div class="cake-wrap">
@@ -724,7 +719,6 @@ button {
   <button class="back" onclick="next(3)">← Back</button>
 
   <div class="heart">♥</div>
-
   <h1 class="heading">Capture a Moment<br><em>Just for You</em></h1>
 
   <p class="subtitle">Tap the camera to reveal a special memory ♡</p>
@@ -751,7 +745,6 @@ button {
   <button class="back" onclick="next(4)">← Back</button>
 
   <div class="heart">♥</div>
-
   <h1 class="heading">Pop the<br><em>Balloons!</em></h1>
 
   <p class="subtitle">Pop all balloons to reveal little messages ♡</p>
@@ -796,7 +789,6 @@ button {
   <button class="back" onclick="next(5)">← Back</button>
 
   <div class="heart">♥</div>
-
   <h1 class="heading">A Letter<br><em>For You</em></h1>
 
   <p class="subtitle">Something I wanted to tell you...</p>
@@ -868,7 +860,7 @@ button {
 
 </section>
 
-<!-- SCREEN 7: MEMORIES -->
+<!-- SCREEN 7: MEMORIES GALLERY -->
 
 <section class="screen" id="s7">
 
@@ -884,24 +876,39 @@ button {
 
   <div class="gallery">
 
-    <div class="memory" onclick="viewPhoto('./photos/photo1.jpeg')">
-      <img src="./photos/photo1.jpeg" alt="Memory 1">
+    <div class="memory" onclick="viewPhoto('./photo1.jpeg')">
+      <img src="./photos/photo1.jpeg" alt="Memory 1" loading="lazy">
       <p>Beautiful You ♡</p>
     </div>
 
-    <div class="memory" onclick="viewPhoto('./photos/photo2.jpeg')">
-      <img src="./photos/photo2.jpeg" alt="Memory 2">
+    <div class="memory" onclick="viewPhoto('./photo2.jpeg')">
+      <img src="./photos/photo2.jpeg" alt="Memory 2" loading="lazy">
       <p>Sweet Moments</p>
     </div>
 
-    <div class="memory" onclick="viewPhoto('./photos/photo3.jpeg')">
-      <img src="./photos/photo3.jpeg" alt="Memory 3">
+    <div class="memory" onclick="viewPhoto('./photo3.jpeg')">
+      <img src="./photos/photo3.jpeg" alt="Memory 3" loading="lazy">
       <p>Our Memories</p>
     </div>
 
-    <div class="memory" onclick="viewPhoto('./photos/photo4.jpeg')">
-      <img src="./photos/photo4.jpeg" alt="Memory 4">
+    <div class="memory" onclick="viewPhoto('./photo4.jpeg')">
+      <img src="./photos/photo4.jpeg" alt="Memory 4" loading="lazy">
       <p>My Favourite</p>
+    </div>
+
+    <div class="memory" onclick="viewPhoto('./photo5.jpeg')">
+      <img src="./photos/photo5.jpeg" alt="Memory 5" loading="lazy">
+      <p>Precious Moments</p>
+    </div>
+
+    <div class="memory" onclick="viewPhoto('./photo6.jpeg')">
+      <img src="./photos/photo6.jpeg" alt="Memory 6" loading="lazy">
+      <p>Sweet Memories</p>
+    </div>
+
+    <div class="memory" onclick="viewPhoto('./photo7.jpeg')">
+      <img src="./photos/photo7.jpeg" alt="Memory 7" loading="lazy">
+      <p>Forever Special</p>
     </div>
 
   </div>
@@ -1007,6 +1014,18 @@ let cakeCut = false;
 let musicPlaying = false;
 
 const music = document.getElementById("music");
+
+/* IMAGE ERROR HANDLING */
+
+document.querySelectorAll(".memory img, .polaroid img").forEach(img => {
+
+  img.addEventListener("error", function() {
+    this.style.opacity = "0.35";
+    this.alt = "Image not found: " + this.getAttribute("src");
+    console.error("Image failed to load:", this.getAttribute("src"));
+  });
+
+});
 
 /* NAVIGATION */
 
@@ -1131,6 +1150,10 @@ knife.addEventListener("pointerup",event => {
 
 });
 
+knife.addEventListener("pointercancel", () => {
+  dragging = false;
+});
+
 function cutCake() {
 
   if (cakeCut) return;
@@ -1138,7 +1161,6 @@ function cutCake() {
   cakeCut = true;
 
   document.getElementById("cake").classList.add("cut");
-
   document.getElementById("cake").textContent = "🍰";
 
   document.getElementById("cakeInstruction").textContent =
@@ -1172,12 +1194,15 @@ function capture() {
     frame.className = "photo-output";
 
     const image = document.createElement("img");
+
+    /* CORRECT GITHUB IMAGE PATH */
     image.src = "./photos/photo2.jpeg";
     image.alt = "Special memory";
 
     image.onerror = () => {
-      image.alt = "Please check photos/photo2.jpeg";
+      image.alt = "Please check photo2.jpeg in your repository";
       image.style.display = "none";
+      console.error("Could not load ./photo2.jpeg");
     };
 
     const caption = document.createElement("small");
@@ -1273,6 +1298,12 @@ function viewPhoto(src) {
   const viewer = document.getElementById("viewer");
   const image = document.getElementById("viewerImage");
 
+  image.onerror = () => {
+    console.error("Gallery image failed:", src);
+    alert("Image not found: " + src);
+    closePhoto();
+  };
+
   image.src = src;
 
   viewer.classList.add("show");
@@ -1284,8 +1315,6 @@ function closePhoto() {
   document.getElementById("viewer").classList.remove("show");
 
 }
-
-/* CLOSE GALLERY WITH ESCAPE */
 
 document.addEventListener("keydown",event => {
 
@@ -1449,6 +1478,7 @@ function restart() {
 
   music.pause();
   musicPlaying = false;
+
   document.getElementById("musicBtn").textContent = "♪";
 
   document.querySelectorAll(".balloon").forEach(balloon => {
@@ -1479,6 +1509,8 @@ function restart() {
 
   document.getElementById("cameraMessage").textContent =
     "Waiting for a beautiful memory...";
+
+  document.querySelector(".camera").style.transform = "scale(1)";
 
   document.getElementById("cameraContinue").style.display =
     "none";
